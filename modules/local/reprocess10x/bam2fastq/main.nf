@@ -32,12 +32,13 @@ process REPROCESS10X_BAM2FASTQ {
 
     stub:
     """
-    touch ${meta.id}.fastq.gz
+    mkdir -p fastqs
+    touch fastqs/${meta.id}_S1_L001_R1_001.fastq.gz
+    touch fastqs/${meta.id}_S1_L001_R2_001.fastq.gz
 
-    bamtofastq_version=\$(grep bamtofastq /versions.txt | cut -d ':' -f 2)
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        bamtofastq: \$bamtofastq_version
+        bamtofastq: stub
     END_VERSIONS
     """
 }
